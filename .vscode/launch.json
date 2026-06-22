@@ -1,0 +1,54 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Quick-Start (Demo)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/quickstart.py",
+      "args": ["--epochs", "15"],
+      "console": "integratedTerminal",
+      "justMyCode": false
+    },
+    {
+      "name": "Train (Real Dataset)",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/train.py",
+      "args": ["--dataset", "${input:datasetPath}", "--epochs", "60"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Real-Time Detection",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/detect.py",
+      "args": ["--log-csv"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Evaluate Model",
+      "type": "python",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/evaluate.py",
+      "args": ["--demo"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Streamlit Dashboard",
+      "type": "python",
+      "request": "launch",
+      "module": "streamlit",
+      "args": ["run", "${workspaceFolder}/dashboard.py"],
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "datasetPath",
+      "type": "promptString",
+      "description": "Path to dataset root folder",
+      "default": "data/mrl_eye"
+    }
+  ]
+}
